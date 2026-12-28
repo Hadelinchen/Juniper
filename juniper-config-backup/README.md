@@ -65,6 +65,28 @@ backups/
     └── latest.conf            # immer der neueste Stand
 ```
 
+## Fertige .exe (Windows)
+
+Es läuft ein GitHub-Actions-Workflow (`.github/workflows/build-exe.yml`), der auf
+einem Windows-Runner automatisch `juniper-backup.exe` baut. Die fertige Datei
+findest du als Artefakt des Workflow-Runs unter **Actions → Build juniper-backup.exe → Artifacts**.
+
+Lokal auf einem Windows-PC baust du sie so:
+
+```powershell
+pip install -r requirements.txt pyinstaller
+pyinstaller --onefile --name juniper-backup juniper_backup.py
+```
+
+Die fertige Datei liegt dann in `dist/juniper-backup.exe` (ca. 18 MB, ca. 1 Datei,
+keine Python-Installation nötig). Einfach die `inventory.yaml` danebenlegen und
+starten, z. B.:
+
+```powershell
+.\dist\juniper-backup.exe --list
+.\dist\juniper-backup.exe --diff
+```
+
 ## Hinweise
 
 - Beim ersten Verbinden wird der Host-Key automatisch akzeptiert
