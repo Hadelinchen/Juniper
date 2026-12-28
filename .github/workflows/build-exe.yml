@@ -1,0 +1,30 @@
+name: Build juniper-backup.exe
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, vibe/juniper-config-backup-ecd86c]
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r juniper-config-backup/requirements.txt pyinstaller
+
+      - name: Build single-file exe
+        run: pyinstaller --onefile --name juniper-backup --distpath dist juniper-config-backup/juniper_backup.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: juniper-backup-windows
+          path: dist/juniper-backup.exe

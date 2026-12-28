@@ -1,0 +1,18 @@
+# Inventar der Juniper-Switches (z.B. EX2300-Serie)
+# Diese Datei kopieren zu "inventory.yaml" und anpassen.
+switches:
+  - name: ex2300-hq-01        # eindeutiger Name -> Ordnername im Backup
+    host: 192.168.10.11        # IP oder DNS-Name
+    username: backup           # SSH-Benutzer (z.B. Klasse super-user/read-only)
+    # password: geheim123     # optional; ohne Angabe wird einmalig abgefragt
+    # ssh_key: ~/.ssh/id_ed25519  # optional: Key statt Passwort
+    # port: 22                 # optional
+    model: EX2300-24T           # nur Doku (erscheint im Datei-Header)
+    standort: HQ Rack 3        # nur Doku
+
+  - name: ex2300-lager-01
+    host: 192.168.20.11
+    username: backup
+    ssh_key: ~/.ssh/id_ed25519
+    model: EX2300-48T
+    standort: Lager
